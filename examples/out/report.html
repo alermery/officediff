@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>officediff · report_v1.docx → report_v2.docx</title>
+<style>:root{--bg:#fff;--panel:#f6f8fa;--panel2:#fbfcfd;--border:#d8dee4;--border-soft:#eaeef2;--text:#1f2328;--muted:#656d76;--faint:#8c959f;--add-bg:#e6ffec;--add-strong:#b7f0c5;--add-mark:#116329;--del-bg:#ffebe9;--del-strong:#ffc9c5;--del-mark:#a40e26;--accent:#0969da;--radius:10px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar .bar{display:flex;align-items:center;gap:16px;height:54px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#0969da,#1a7f37);color:#fff;font-size:14px}
+.kind{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:1px 6px}
+.files{display:flex;align-items:center;gap:8px;min-width:0;margin-left:auto;color:var(--muted);font-size:13px}
+.file{display:inline-flex;align-items:center;gap:6px;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 9px;border:1px solid var(--border);border-radius:7px;background:var(--panel);color:var(--text)}
+.file b{font-size:11px;font-weight:700;padding:0 4px;border-radius:4px;color:#fff;background:#8c959f}
+.file b.n{background:#1a7f37}
+.arrow{color:var(--faint)}
+.summary{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:20px 0 4px}
+.stat{display:flex;flex-direction:column;min-width:86px;padding:9px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel2)}
+.stat b{font-size:22px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.stat.m b{color:#9a6700}.stat.a b{color:#1a7f37}.stat.d b{color:#cf222e}.stat.s b{color:var(--faint)}
+.verdict{display:flex;align-items:center;margin-left:auto;padding:0 6px;font-size:13.5px;color:var(--muted)}
+.identical{margin:16px 0;padding:14px 18px;border:1px solid #b7f0c5;background:#f0fff4;border-radius:var(--radius);color:#116329;font-size:14px}
+.identical b{margin-right:8px}
+.toolbar{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--border-soft);font-size:13px;color:var(--muted)}
+.toolbar .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;color:var(--text);font-weight:600;font-size:13.5px}
+.toolbar input{width:16px;height:16px;accent-color:#0969da;cursor:pointer}
+.toolbar .hint{color:var(--faint)}
+.toolbar .legend{margin-left:auto;display:flex;gap:10px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:12px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.lg.del i{background:var(--del-strong)}
+.lg.ins i{background:var(--add-strong)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 0}
+.toc a{font-size:12.5px;color:var(--muted);text-decoration:none;padding:2px 10px;border:1px solid var(--border);border-radius:999px;background:#fff}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+.toc a.added{color:var(--add-mark);border-color:var(--add-strong)}
+.toc a.removed{color:var(--del-mark);border-color:var(--del-strong)}
+.sec{margin:20px 0 6px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff}
+.sec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
+.sec-head h2{margin:0;font-size:14px;font-weight:700}
+.chip{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st-changed{background:#fff8c5;color:#9a6700}
+.st-added{background:#dafbe1;color:#116329}
+.st-removed{background:#ffebe9;color:#a40e26}
+.st-unchanged{background:#eaeef2;color:#57606a}
+.sec-note{font-size:12px;color:var(--muted);margin-left:auto}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--border-soft)}
+.row:last-child{border-bottom:none}
+.cell{position:relative;min-width:0;padding:10px 14px 10px 30px;overflow-wrap:anywhere}
+.cell.tblcell{padding:8px 10px}
+.cell.old{border-right:1px solid var(--border-soft)}
+.mk{position:absolute;left:10px;top:10px;font-family:var(--mono);font-weight:700;font-size:13px;color:var(--faint);user-select:none}
+.row.r-delete .cell.old{background:var(--del-bg)}
+.row.r-delete .cell.old .mk{color:var(--del-mark)}
+.row.r-insert .cell.new{background:var(--add-bg)}
+.row.r-insert .cell.new .mk{color:var(--add-mark)}
+.row.r-replace .cell.old{background:#fffbfb}
+.row.r-replace .cell.new{background:#f8fdfa}
+.cell.empty{display:flex;align-items:center;justify-content:center;background:#fafbfc}
+.ph{color:var(--faint)}
+.tph{padding:18px;text-align:center;color:var(--faint);border:1px dashed var(--border);border-radius:8px;font-size:13px}
+.blk{margin:0;font-size:14.5px;line-height:1.75;word-break:break-word}
+.blk+.blk{margin-top:6px}
+.blk.h1{font-size:19px;font-weight:700;line-height:1.5}
+.blk.h2{font-size:17px;font-weight:700;line-height:1.5}
+.blk.h3{font-size:15.5px;font-weight:700}
+.blk.h4,.blk.h5,.blk.h6{font-size:14.5px;font-weight:700}
+.blk.title{font-size:19px;font-weight:700;line-height:1.45}
+.blk.ind .bu{display:inline-block;width:1.15em;color:var(--faint)}
+del{background:var(--del-strong);color:#5c0b16;text-decoration:none;border-radius:3px;padding:0 2px}
+ins{background:var(--add-strong);color:#0a3622;text-decoration:none;border-radius:3px;padding:0 2px}
+.note{margin-top:6px;font-size:12px;color:#9a6700;background:#fff8c5;border-radius:5px;padding:2px 8px;display:inline-block}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.tbl .thead th{background:var(--panel);border:1px solid var(--border);padding:3px 6px;font-weight:600;font-size:11.5px;color:var(--muted);text-align:center}
+.tbl td{border:1px solid var(--border);padding:4px 8px;vertical-align:top;overflow-wrap:anywhere}
+.tbl .tno{width:2.8em;text-align:right;color:var(--faint);font-family:var(--mono);font-size:11.5px;background:var(--panel2)}
+.tc{min-width:0}
+.c-empty{background:#fafbfc}
+.cell.old .trow.delete td{background:var(--del-bg)}
+.cell.new .trow.insert td{background:var(--add-bg)}
+.cell.old .trow.replace td.c-chg{background:#ffdfdc}
+.cell.new .trow.replace td.c-chg{background:#ccf3d8}
+.trow.gap td.gap{background:repeating-linear-gradient(45deg,#f6f8fa,#f6f8fa 6px,#eef1f4 6px,#eef1f4 12px);color:var(--faint);font-size:12px;text-align:center;padding:7px}
+.foot{margin:30px 0 36px;color:var(--faint);font-size:12px;text-align:center}
+body.only-changes .row.r-equal{display:none}
+body.only-changes .sec.unchanged{display:none}
+body.only-changes .trow.equal:not(.keep){display:none}
+body.only-changes .toc a.unchanged{display:none}
+@media (max-width:900px){
+  .row{grid-template-columns:1fr}
+  .cell.old{border-right:none;border-bottom:1px solid var(--border-soft)}
+  .files{display:none}
+  .verdict{margin-left:0;width:100%}
+}
+@media print{.topbar{position:static}.toolbar{display:none}}
+</style>
+</head>
+<body class="only-changes">
+<header class="topbar"><div class="wrap bar"><div class="brand"><span class="logo">⇄</span><span>officediff</span><span class="kind">DOCX</span></div><div class="files"><span class="file" title="旧版本"><b>旧</b>report_v1.docx</span><span class="arrow">→</span><span class="file" title="新版本"><b class="n">新</b>report_v2.docx</span></div></div></header>
+<main class="wrap">
+<section class="summary"><div class="stat m"><b>8</b><span>修改</span></div><div class="stat a"><b>3</b><span>新增</span></div><div class="stat d"><b>2</b><span>删除</span></div><div class="stat s"><b>6</b><span>未变</span></div><div class="verdict">正文：修改 1</div></section>
+<div class="toolbar"><label class="switch"><input type="checkbox" id="only-changes" checked><span>仅显示差异</span></label><span class="hint">取消勾选可查看全部内容</span><span class="legend"><span class="lg del"><i></i>删除 / 旧</span><span class="lg ins"><i></i>新增 / 新</span></span></div>
+<section class="sec changed" id="sec-0"><header class="sec-head"><h2>正文</h2><span class="chip st-changed">有修改</span><span class="sec-note">修改 8 · 新增 3 · 删除 2 · 未变 6</span></header><div class="rows"><div class="row r-equal"><div class="cell old"><p class="blk">2026 年 Q3 业务回顾</p></div><div class="cell new"><p class="blk">2026 年 Q3 业务回顾</p></div></div>
+<div class="row r-equal"><div class="cell old"><p class="blk h1">一、整体表现</p></div><div class="cell new"><p class="blk h1">一、整体表现</p></div></div>
+<div class="row r-replace"><div class="cell old"><span class="mk">−</span><p class="blk">本季度公司实现营收 <del>4,820</del> 万元，同比增长 <del>18%</del>，环比增长 <del>6%</del>。核心业务线保持稳定，新客户签约数量达到 <del>126</del> 家。</p></div><div class="cell new"><span class="mk">+</span><p class="blk">本季度公司实现营收 <ins>5,040</ins> 万元，同比增长 <ins>22%</ins>，环比增长 <ins>9%</ins>。核心业务线保持稳定，新客户签约数量达到 <ins>131</ins> 家。</p></div></div>
+<div class="row r-replace"><div class="cell old"><span class="mk">−</span><p class="blk">毛利率方面，本季度为 <del>61.2%</del>，较上季度提升 <del>1.8</del> 个百分点，主要得益于供应链成本优化。</p></div><div class="cell new"><span class="mk">+</span><p class="blk">毛利率方面，本季度为 <ins>63.4%</ins>，较上季度提升 <ins>2.6</ins> 个百分点，主要得益于供应链成本优化<ins>与产品结构调整</ins>。</p></div></div>
+<div class="row r-equal"><div class="cell old"><p class="blk h1">二、重点进展</p></div><div class="cell new"><p class="blk h1">二、重点进展</p></div></div>
+<div class="row r-replace"><div class="cell old"><span class="mk">−</span><p class="blk">产品侧完成了新版控制台的上线，并开放了 <del>3</del> 个灰度功能的申请入口。</p></div><div class="cell new"><span class="mk">+</span><p class="blk">产品侧完成了新版控制台的<ins>全量</ins>上线，并开放了 <ins>5</ins> 个灰度功能的申请入口。</p></div></div>
+<div class="row r-insert"><div class="cell old empty"><div class="ph">—</div></div><div class="cell new"><span class="mk">+</span><p class="blk">组织侧完成了华东与华南两个大区的拆分，区域负责人已到岗。</p></div></div>
+<div class="row r-delete"><div class="cell old"><span class="mk">−</span><p class="blk">渠道侧与三家头部代理商完成签约，预计 Q4 开始贡献收入。</p></div><div class="cell new empty"><div class="ph">—</div></div></div>
+<div class="row r-replace"><div class="cell old"><span class="mk">−</span><p class="blk h1">三、下季度计划</p></div><div class="cell new"><span class="mk">+</span><p class="blk h2">三、下季度计划</p><div class="note">样式变更：Heading 1 → Heading 2</div></div></div>
+<div class="row r-equal"><div class="cell old"><p class="blk ind" style="padding-left:1.35em"><span class="bu">•</span>完成新一代计费系统的设计评审</p></div><div class="cell new"><p class="blk ind" style="padding-left:1.35em"><span class="bu">•</span>完成新一代计费系统的设计评审</p></div></div>
+<div class="row r-replace"><div class="cell old"><span class="mk">−</span><p class="blk ind" style="padding-left:1.35em"><span class="bu">•</span>上线客户健康分模型</p></div><div class="cell new"><span class="mk">+</span><p class="blk ind" style="padding-left:1.35em"><span class="bu">•</span>上线客户健康分模型<ins> v2</ins></p></div></div>
+<div class="row r-insert"><div class="cell old empty"><div class="ph">—</div></div><div class="cell new"><span class="mk">+</span><p class="blk ind" style="padding-left:1.35em"><span class="bu">•</span>启动海外站点合规评估</p></div></div>
+<div class="row r-replace"><div class="cell old tblcell"><table class="tbl"><tbody><tr class="trow equal keep"><td class="tc c-eq">指标</td><td class="tc c-eq">本季度</td><td class="tc c-eq">目标</td></tr><tr class="trow replace"><td class="tc c-eq">营收（万元）</td><td class="tc c-chg"><del>4,820</del></td><td class="tc c-eq">5,200</td></tr><tr class="trow replace"><td class="tc c-eq">毛利率</td><td class="tc c-chg"><del>61.2%</del></td><td class="tc c-eq">62.0%</td></tr><tr class="trow equal"><td class="tc c-eq">新签客户</td><td class="tc c-eq">126</td><td class="tc c-eq">150</td></tr><tr class="trow replace"><td class="tc c-eq">续约率</td><td class="tc c-chg"><del>88%</del></td><td class="tc c-eq">90%</td></tr><tr class="trow gap"><td class="gap" colspan="3">新增行</td></tr><tr class="trow delete"><td class="tc c-eq">客户满意度</td><td class="tc c-eq">4.6</td><td class="tc c-eq">4.8</td></tr></tbody></table></div><div class="cell new tblcell"><table class="tbl"><tbody><tr class="trow equal keep"><td class="tc c-eq">指标</td><td class="tc c-eq">本季度</td><td class="tc c-eq">目标</td></tr><tr class="trow replace"><td class="tc c-eq">营收（万元）</td><td class="tc c-chg"><ins>5,040</ins></td><td class="tc c-eq">5,200</td></tr><tr class="trow replace"><td class="tc c-eq">毛利率</td><td class="tc c-chg"><ins>63.4%</ins></td><td class="tc c-eq">62.0%</td></tr><tr class="trow equal"><td class="tc c-eq">新签客户</td><td class="tc c-eq">126</td><td class="tc c-eq">150</td></tr><tr class="trow replace"><td class="tc c-eq">续约率</td><td class="tc c-chg"><ins>91%</ins></td><td class="tc c-eq">90%</td></tr><tr class="trow insert"><td class="tc c-eq">回款天数</td><td class="tc c-eq">42</td><td class="tc c-eq">40</td></tr><tr class="trow gap"><td class="gap" colspan="3">删除行</td></tr></tbody></table></div></div>
+</div></section>
+
+<footer class="foot">officediff · 生成于 2026-12-30 11:49 · 单文件离线报告，可直接分享或用浏览器打印</footer>
+</main>
+<script>(function () {
+  var cb = document.getElementById('only-changes');
+  if (!cb) return;
+  function apply() { document.body.classList.toggle('only-changes', cb.checked); }
+  cb.addEventListener('change', apply);
+  apply();
+})();</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+tests/_tmp/
+bench/_tmp/
+dist/
+build/
+*.egg-info/
+.venv/
+
+officediff-addin/
+.officediff-certs/
+.officediff-history/

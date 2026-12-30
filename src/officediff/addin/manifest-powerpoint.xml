@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:type="TaskPaneApp">
+  <Id>7b3f6f2c-1a4e-4c1b-9e0d-2f6a8c5d1b03</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>officediff</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="officediff 演示对比"/>
+  <Description DefaultValue="在本机并排对比两份 PowerPoint 演示文稿的差异（文件不出本机）"/>
+  <IconUrl DefaultValue="https://localhost:8765/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://localhost:8765/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://localhost:8765/"/>
+  <AppDomains>
+    <AppDomain>https://localhost:8765</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:8765/taskpane.html?office=1&amp;host=powerpoint"/>
+  </DefaultSettings>
+  <Permissions>ReadDocument</Permissions>
+</OfficeApp>

@@ -1,0 +1,950 @@
+{
+  "kind": "xlsx",
+  "old_path": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/officediff/examples/files/budget_v1.xlsx",
+  "new_path": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/officediff/examples/files/budget_v2.xlsx",
+  "old_name": "budget_v1.xlsx",
+  "new_name": "budget_v2.xlsx",
+  "sections": [
+    {
+      "kind": "sheet",
+      "name": "工作表 · 预算",
+      "status": "changed",
+      "blocks": [],
+      "table": {
+        "kind": "replace",
+        "rows": [
+          {
+            "kind": "equal",
+            "old": [
+              "科目",
+              "Q3 预算",
+              "Q3 实际",
+              "差异"
+            ],
+            "new": [
+              "科目",
+              "Q3 预算",
+              "Q3 实际",
+              "差异"
+            ],
+            "cells": [],
+            "old_no": 1,
+            "new_no": 1
+          },
+          {
+            "kind": "replace",
+            "old": [
+              "差旅费",
+              "62000",
+              "58400",
+              "-3600"
+            ],
+            "new": [
+              "差旅费",
+              "62000",
+              "55100",
+              "-6900"
+            ],
+            "cells": [
+              {
+                "kind": "equal",
+                "old": "差旅费",
+                "new": "差旅费",
+                "inline": []
+              },
+              {
+                "kind": "equal",
+                "old": "62000",
+                "new": "62000",
+                "inline": []
+              },
+              {
+                "kind": "replace",
+                "old": "58400",
+                "new": "55100",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "58400"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "55100"
+                  }
+                ]
+              },
+              {
+                "kind": "replace",
+                "old": "-3600",
+                "new": "-6900",
+                "inline": [
+                  {
+                    "kind": "equal",
+                    "text": "-"
+                  },
+                  {
+                    "kind": "delete",
+                    "text": "3600"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "6900"
+                  }
+                ]
+              }
+            ],
+            "old_no": 2,
+            "new_no": 2
+          },
+          {
+            "kind": "replace",
+            "old": [
+              "市场活动",
+              "150000",
+              "162300",
+              "12300"
+            ],
+            "new": [
+              "市场活动",
+              "150000",
+              "171500",
+              "21500"
+            ],
+            "cells": [
+              {
+                "kind": "equal",
+                "old": "市场活动",
+                "new": "市场活动",
+                "inline": []
+              },
+              {
+                "kind": "equal",
+                "old": "150000",
+                "new": "150000",
+                "inline": []
+              },
+              {
+                "kind": "replace",
+                "old": "162300",
+                "new": "171500",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "162300"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "171500"
+                  }
+                ]
+              },
+              {
+                "kind": "replace",
+                "old": "12300",
+                "new": "21500",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "12300"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "21500"
+                  }
+                ]
+              }
+            ],
+            "old_no": 3,
+            "new_no": 3
+          },
+          {
+            "kind": "equal",
+            "old": [
+              "云资源",
+              "98000",
+              "95100",
+              "-2900"
+            ],
+            "new": [
+              "云资源",
+              "98000",
+              "95100",
+              "-2900"
+            ],
+            "cells": [],
+            "old_no": 4,
+            "new_no": 4
+          },
+          {
+            "kind": "equal",
+            "old": [
+              "外包服务",
+              "40000",
+              "40000",
+              "0"
+            ],
+            "new": [
+              "外包服务",
+              "40000",
+              "40000",
+              "0"
+            ],
+            "cells": [],
+            "old_no": 5,
+            "new_no": 5
+          },
+          {
+            "kind": "replace",
+            "old": [
+              "培训费",
+              "12000",
+              "11600",
+              "-400"
+            ],
+            "new": [
+              "培训费",
+              "12000",
+              "12800",
+              "800"
+            ],
+            "cells": [
+              {
+                "kind": "equal",
+                "old": "培训费",
+                "new": "培训费",
+                "inline": []
+              },
+              {
+                "kind": "equal",
+                "old": "12000",
+                "new": "12000",
+                "inline": []
+              },
+              {
+                "kind": "replace",
+                "old": "11600",
+                "new": "12800",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "11600"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "12800"
+                  }
+                ]
+              },
+              {
+                "kind": "replace",
+                "old": "-400",
+                "new": "800",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "-400"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "800"
+                  }
+                ]
+              }
+            ],
+            "old_no": 6,
+            "new_no": 6
+          },
+          {
+            "kind": "insert",
+            "old": null,
+            "new": [
+              "招聘费",
+              "15000",
+              "14200",
+              "-800"
+            ],
+            "cells": [],
+            "old_no": null,
+            "new_no": 7
+          },
+          {
+            "kind": "replace",
+            "old": [
+              "合计",
+              "362000",
+              "367400",
+              "5400"
+            ],
+            "new": [
+              "合计",
+              "377000",
+              "388700",
+              "11700"
+            ],
+            "cells": [
+              {
+                "kind": "equal",
+                "old": "合计",
+                "new": "合计",
+                "inline": []
+              },
+              {
+                "kind": "replace",
+                "old": "362000",
+                "new": "377000",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "362000"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "377000"
+                  }
+                ]
+              },
+              {
+                "kind": "replace",
+                "old": "367400",
+                "new": "388700",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "367400"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "388700"
+                  }
+                ]
+              },
+              {
+                "kind": "replace",
+                "old": "5400",
+                "new": "11700",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "5400"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "11700"
+                  }
+                ]
+              }
+            ],
+            "old_no": 7,
+            "new_no": 8
+          }
+        ],
+        "old_rows": [
+          [
+            "科目",
+            "Q3 预算",
+            "Q3 实际",
+            "差异"
+          ],
+          [
+            "差旅费",
+            "62000",
+            "58400",
+            "-3600"
+          ],
+          [
+            "市场活动",
+            "150000",
+            "162300",
+            "12300"
+          ],
+          [
+            "云资源",
+            "98000",
+            "95100",
+            "-2900"
+          ],
+          [
+            "外包服务",
+            "40000",
+            "40000",
+            "0"
+          ],
+          [
+            "培训费",
+            "12000",
+            "11600",
+            "-400"
+          ],
+          [
+            "合计",
+            "362000",
+            "367400",
+            "5400"
+          ]
+        ],
+        "new_rows": [
+          [
+            "科目",
+            "Q3 预算",
+            "Q3 实际",
+            "差异"
+          ],
+          [
+            "差旅费",
+            "62000",
+            "55100",
+            "-6900"
+          ],
+          [
+            "市场活动",
+            "150000",
+            "171500",
+            "21500"
+          ],
+          [
+            "云资源",
+            "98000",
+            "95100",
+            "-2900"
+          ],
+          [
+            "外包服务",
+            "40000",
+            "40000",
+            "0"
+          ],
+          [
+            "培训费",
+            "12000",
+            "12800",
+            "800"
+          ],
+          [
+            "招聘费",
+            "15000",
+            "14200",
+            "-800"
+          ],
+          [
+            "合计",
+            "377000",
+            "388700",
+            "11700"
+          ]
+        ],
+        "row_numbers": true
+      }
+    },
+    {
+      "kind": "sheet",
+      "name": "工作表 · 人员",
+      "status": "changed",
+      "blocks": [],
+      "table": {
+        "kind": "replace",
+        "rows": [
+          {
+            "kind": "equal",
+            "old": [
+              "部门",
+              "人数",
+              "编制"
+            ],
+            "new": [
+              "部门",
+              "人数",
+              "编制"
+            ],
+            "cells": [],
+            "old_no": 1,
+            "new_no": 1
+          },
+          {
+            "kind": "replace",
+            "old": [
+              "研发",
+              "86",
+              "90"
+            ],
+            "new": [
+              "研发",
+              "89",
+              "90"
+            ],
+            "cells": [
+              {
+                "kind": "equal",
+                "old": "研发",
+                "new": "研发",
+                "inline": []
+              },
+              {
+                "kind": "replace",
+                "old": "86",
+                "new": "89",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "86"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "89"
+                  }
+                ]
+              },
+              {
+                "kind": "equal",
+                "old": "90",
+                "new": "90",
+                "inline": []
+              }
+            ],
+            "old_no": 2,
+            "new_no": 2
+          },
+          {
+            "kind": "replace",
+            "old": [
+              "销售",
+              "42",
+              "45"
+            ],
+            "new": [
+              "销售",
+              "44",
+              "45"
+            ],
+            "cells": [
+              {
+                "kind": "equal",
+                "old": "销售",
+                "new": "销售",
+                "inline": []
+              },
+              {
+                "kind": "replace",
+                "old": "42",
+                "new": "44",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "42"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "44"
+                  }
+                ]
+              },
+              {
+                "kind": "equal",
+                "old": "45",
+                "new": "45",
+                "inline": []
+              }
+            ],
+            "old_no": 3,
+            "new_no": 3
+          },
+          {
+            "kind": "equal",
+            "old": [
+              "交付",
+              "28",
+              "30"
+            ],
+            "new": [
+              "交付",
+              "28",
+              "30"
+            ],
+            "cells": [],
+            "old_no": 4,
+            "new_no": 4
+          },
+          {
+            "kind": "insert",
+            "old": null,
+            "new": [
+              "市场",
+              "9",
+              "10"
+            ],
+            "cells": [],
+            "old_no": null,
+            "new_no": 5
+          },
+          {
+            "kind": "replace",
+            "old": [
+              "职能",
+              "17",
+              "18"
+            ],
+            "new": [
+              "职能",
+              "16",
+              "18"
+            ],
+            "cells": [
+              {
+                "kind": "equal",
+                "old": "职能",
+                "new": "职能",
+                "inline": []
+              },
+              {
+                "kind": "replace",
+                "old": "17",
+                "new": "16",
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "17"
+                  },
+                  {
+                    "kind": "insert",
+                    "text": "16"
+                  }
+                ]
+              },
+              {
+                "kind": "equal",
+                "old": "18",
+                "new": "18",
+                "inline": []
+              }
+            ],
+            "old_no": 5,
+            "new_no": 6
+          }
+        ],
+        "old_rows": [
+          [
+            "部门",
+            "人数",
+            "编制"
+          ],
+          [
+            "研发",
+            "86",
+            "90"
+          ],
+          [
+            "销售",
+            "42",
+            "45"
+          ],
+          [
+            "交付",
+            "28",
+            "30"
+          ],
+          [
+            "职能",
+            "17",
+            "18"
+          ]
+        ],
+        "new_rows": [
+          [
+            "部门",
+            "人数",
+            "编制"
+          ],
+          [
+            "研发",
+            "89",
+            "90"
+          ],
+          [
+            "销售",
+            "44",
+            "45"
+          ],
+          [
+            "交付",
+            "28",
+            "30"
+          ],
+          [
+            "市场",
+            "9",
+            "10"
+          ],
+          [
+            "职能",
+            "16",
+            "18"
+          ]
+        ],
+        "row_numbers": true
+      }
+    },
+    {
+      "kind": "sheet",
+      "name": "工作表 · Q4 计划",
+      "status": "added",
+      "blocks": [],
+      "table": {
+        "kind": "insert",
+        "rows": [
+          {
+            "kind": "insert",
+            "old": null,
+            "new": [
+              "事项",
+              "负责人",
+              "截止日期"
+            ],
+            "cells": [
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "事项",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "事项"
+                  }
+                ]
+              },
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "负责人",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "负责人"
+                  }
+                ]
+              },
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "截止日期",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "截止日期"
+                  }
+                ]
+              }
+            ],
+            "old_no": null,
+            "new_no": 1
+          },
+          {
+            "kind": "insert",
+            "old": null,
+            "new": [
+              "计费系统评审",
+              "王敏",
+              "2026-11-15"
+            ],
+            "cells": [
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "计费系统评审",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "计费系统评审"
+                  }
+                ]
+              },
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "王敏",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "王敏"
+                  }
+                ]
+              },
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "2026-11-15",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "2026-11-15"
+                  }
+                ]
+              }
+            ],
+            "old_no": null,
+            "new_no": 2
+          },
+          {
+            "kind": "insert",
+            "old": null,
+            "new": [
+              "海外合规评估",
+              "李强",
+              "2026-12-01"
+            ],
+            "cells": [
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "海外合规评估",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "海外合规评估"
+                  }
+                ]
+              },
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "李强",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "李强"
+                  }
+                ]
+              },
+              {
+                "kind": "insert",
+                "old": null,
+                "new": "2026-12-01",
+                "inline": [
+                  {
+                    "kind": "insert",
+                    "text": "2026-12-01"
+                  }
+                ]
+              }
+            ],
+            "old_no": null,
+            "new_no": 3
+          }
+        ],
+        "old_rows": null,
+        "new_rows": [
+          [
+            "事项",
+            "负责人",
+            "截止日期"
+          ],
+          [
+            "计费系统评审",
+            "王敏",
+            "2026-11-15"
+          ],
+          [
+            "海外合规评估",
+            "李强",
+            "2026-12-01"
+          ]
+        ],
+        "row_numbers": true
+      }
+    },
+    {
+      "kind": "sheet",
+      "name": "工作表 · 备注",
+      "status": "removed",
+      "blocks": [],
+      "table": {
+        "kind": "delete",
+        "rows": [
+          {
+            "kind": "delete",
+            "old": [
+              "说明"
+            ],
+            "new": null,
+            "cells": [
+              {
+                "kind": "delete",
+                "old": "说明",
+                "new": null,
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "说明"
+                  }
+                ]
+              }
+            ],
+            "old_no": 1,
+            "new_no": null
+          },
+          {
+            "kind": "delete",
+            "old": [
+              "预算口径为不含税金额"
+            ],
+            "new": null,
+            "cells": [
+              {
+                "kind": "delete",
+                "old": "预算口径为不含税金额",
+                "new": null,
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "预算口径为不含税金额"
+                  }
+                ]
+              }
+            ],
+            "old_no": 2,
+            "new_no": null
+          },
+          {
+            "kind": "delete",
+            "old": [
+              "数据截至 2026-09-30"
+            ],
+            "new": null,
+            "cells": [
+              {
+                "kind": "delete",
+                "old": "数据截至 2026-09-30",
+                "new": null,
+                "inline": [
+                  {
+                    "kind": "delete",
+                    "text": "数据截至 2026-09-30"
+                  }
+                ]
+              }
+            ],
+            "old_no": 3,
+            "new_no": null
+          }
+        ],
+        "old_rows": [
+          [
+            "说明"
+          ],
+          [
+            "预算口径为不含税金额"
+          ],
+          [
+            "数据截至 2026-09-30"
+          ]
+        ],
+        "new_rows": null,
+        "row_numbers": true
+      }
+    }
+  ],
+  "stats": {
+    "changed": 7,
+    "added": 5,
+    "removed": 3,
+    "unchanged": 5
+  }
+}

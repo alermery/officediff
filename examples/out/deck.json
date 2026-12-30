@@ -1,0 +1,709 @@
+{
+  "kind": "pptx",
+  "old_path": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/officediff/examples/files/deck_v1.pptx",
+  "new_path": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/officediff/examples/files/deck_v2.pptx",
+  "old_name": "deck_v1.pptx",
+  "new_name": "deck_v2.pptx",
+  "sections": [
+    {
+      "kind": "slide",
+      "name": "幻灯片 1 · 2026 年 Q3 业务回顾",
+      "status": "changed",
+      "blocks": [
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "2026 年 Q3 业务回顾",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "2026 年 Q3 业务回顾",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "经营管理部 · 2026 年 7 月",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": false
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "经营管理部 · 2026 年 10 月",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": false
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "经营管理部 · 2026 年 "
+            },
+            {
+              "kind": "delete",
+              "text": "7"
+            },
+            {
+              "kind": "insert",
+              "text": "10"
+            },
+            {
+              "kind": "equal",
+              "text": " 月"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        }
+      ],
+      "table": null
+    },
+    {
+      "kind": "slide",
+      "name": "幻灯片 2 · 核心数据",
+      "status": "changed",
+      "blocks": [
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "核心数据",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "核心数据",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "营收 4,820 万元，同比增长 18%",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "营收 5,040 万元，同比增长 22%",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "营收 "
+            },
+            {
+              "kind": "delete",
+              "text": "4,820"
+            },
+            {
+              "kind": "insert",
+              "text": "5,040"
+            },
+            {
+              "kind": "equal",
+              "text": " 万元，同比增长 "
+            },
+            {
+              "kind": "delete",
+              "text": "18%"
+            },
+            {
+              "kind": "insert",
+              "text": "22%"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "毛利率 61.2%，环比提升 1.8 个百分点",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "毛利率 63.4%，环比提升 2.6 个百分点",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "毛利率 "
+            },
+            {
+              "kind": "delete",
+              "text": "61.2%"
+            },
+            {
+              "kind": "insert",
+              "text": "63.4%"
+            },
+            {
+              "kind": "equal",
+              "text": "，环比提升 "
+            },
+            {
+              "kind": "delete",
+              "text": "1.8"
+            },
+            {
+              "kind": "insert",
+              "text": "2.6"
+            },
+            {
+              "kind": "equal",
+              "text": " 个百分点"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "新签客户 126 家",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "新签客户 131 家",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "新签客户 "
+            },
+            {
+              "kind": "delete",
+              "text": "126"
+            },
+            {
+              "kind": "insert",
+              "text": "131"
+            },
+            {
+              "kind": "equal",
+              "text": " 家"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "其中企业客户占比 64%",
+            "style": "body",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "其中企业客户占比 66%",
+            "style": "body",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "其中企业客户占比 "
+            },
+            {
+              "kind": "delete",
+              "text": "64%"
+            },
+            {
+              "kind": "insert",
+              "text": "66%"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "续约率 88%",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "续约率 91%",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "续约率 "
+            },
+            {
+              "kind": "delete",
+              "text": "88%"
+            },
+            {
+              "kind": "insert",
+              "text": "91%"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "回款天数 42 天",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        }
+      ],
+      "table": null
+    },
+    {
+      "kind": "slide",
+      "name": "幻灯片 3 · 组织调整",
+      "status": "added",
+      "blocks": [
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "组织调整",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "华东、华南两个大区完成拆分",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "区域负责人已到岗",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        }
+      ],
+      "table": null
+    },
+    {
+      "kind": "slide",
+      "name": "幻灯片 3 · 渠道进展",
+      "status": "removed",
+      "blocks": [
+        {
+          "kind": "delete",
+          "old": {
+            "kind": "paragraph",
+            "text": "渠道进展",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": null,
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "delete",
+          "old": {
+            "kind": "paragraph",
+            "text": "三家头部代理商完成签约",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": null,
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "delete",
+          "old": {
+            "kind": "paragraph",
+            "text": "Q4 开始贡献收入",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": null,
+          "inline": [],
+          "style_change": null,
+          "table": null
+        }
+      ],
+      "table": null
+    },
+    {
+      "kind": "slide",
+      "name": "幻灯片 4 · 风险与应对",
+      "status": "changed",
+      "blocks": [
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "风险与应对",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "风险与应对",
+            "style": "title",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "供应链价格波动",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "供应链价格波动",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "已锁定 Q4 主要物料价格",
+            "style": "body",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "已锁定 Q4 与 Q1 主要物料价格",
+            "style": "body",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "已锁定 Q4"
+            },
+            {
+              "kind": "insert",
+              "text": " 与 Q1"
+            },
+            {
+              "kind": "equal",
+              "text": " 主要物料价格"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "汇率波动",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "汇率波动",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "新增远期结汇额度 2,000 万元",
+            "style": "body",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "新增远期结汇额度 3,000 万元",
+            "style": "body",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "新增远期结汇额度 "
+            },
+            {
+              "kind": "delete",
+              "text": "2,000"
+            },
+            {
+              "kind": "insert",
+              "text": "3,000"
+            },
+            {
+              "kind": "equal",
+              "text": " 万元"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "海外合规风险",
+            "style": "body",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "已启动站点合规评估",
+            "style": "body",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {
+              "bullet": true
+            }
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        }
+      ],
+      "table": null
+    }
+  ],
+  "stats": {
+    "changed": 8,
+    "added": 6,
+    "removed": 3,
+    "unchanged": 5
+  }
+}

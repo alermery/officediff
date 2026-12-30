@@ -1,0 +1,759 @@
+{
+  "kind": "docx",
+  "old_path": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/officediff/examples/files/report_v1.docx",
+  "new_path": "/run/csi/mount-root/nas/eab0d61a99b6696edb3d2aff87b585e8/officediff/examples/files/report_v2.docx",
+  "old_name": "report_v1.docx",
+  "new_name": "report_v2.docx",
+  "sections": [
+    {
+      "kind": "doc",
+      "name": "正文",
+      "status": "changed",
+      "blocks": [
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "2026 年 Q3 业务回顾",
+            "style": "Title",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "2026 年 Q3 业务回顾",
+            "style": "Title",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "一、整体表现",
+            "style": "Heading 1",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "一、整体表现",
+            "style": "Heading 1",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "本季度公司实现营收 4,820 万元，同比增长 18%，环比增长 6%。核心业务线保持稳定，新客户签约数量达到 126 家。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "本季度公司实现营收 5,040 万元，同比增长 22%，环比增长 9%。核心业务线保持稳定，新客户签约数量达到 131 家。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "本季度公司实现营收 "
+            },
+            {
+              "kind": "delete",
+              "text": "4,820"
+            },
+            {
+              "kind": "insert",
+              "text": "5,040"
+            },
+            {
+              "kind": "equal",
+              "text": " 万元，同比增长 "
+            },
+            {
+              "kind": "delete",
+              "text": "18%"
+            },
+            {
+              "kind": "insert",
+              "text": "22%"
+            },
+            {
+              "kind": "equal",
+              "text": "，环比增长 "
+            },
+            {
+              "kind": "delete",
+              "text": "6%"
+            },
+            {
+              "kind": "insert",
+              "text": "9%"
+            },
+            {
+              "kind": "equal",
+              "text": "。核心业务线保持稳定，新客户签约数量达到 "
+            },
+            {
+              "kind": "delete",
+              "text": "126"
+            },
+            {
+              "kind": "insert",
+              "text": "131"
+            },
+            {
+              "kind": "equal",
+              "text": " 家。"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "毛利率方面，本季度为 61.2%，较上季度提升 1.8 个百分点，主要得益于供应链成本优化。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "毛利率方面，本季度为 63.4%，较上季度提升 2.6 个百分点，主要得益于供应链成本优化与产品结构调整。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "毛利率方面，本季度为 "
+            },
+            {
+              "kind": "delete",
+              "text": "61.2%"
+            },
+            {
+              "kind": "insert",
+              "text": "63.4%"
+            },
+            {
+              "kind": "equal",
+              "text": "，较上季度提升 "
+            },
+            {
+              "kind": "delete",
+              "text": "1.8"
+            },
+            {
+              "kind": "insert",
+              "text": "2.6"
+            },
+            {
+              "kind": "equal",
+              "text": " 个百分点，主要得益于供应链成本优化"
+            },
+            {
+              "kind": "insert",
+              "text": "与产品结构调整"
+            },
+            {
+              "kind": "equal",
+              "text": "。"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "二、重点进展",
+            "style": "Heading 1",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "二、重点进展",
+            "style": "Heading 1",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "产品侧完成了新版控制台的上线，并开放了 3 个灰度功能的申请入口。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "产品侧完成了新版控制台的全量上线，并开放了 5 个灰度功能的申请入口。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "产品侧完成了新版控制台的"
+            },
+            {
+              "kind": "insert",
+              "text": "全量"
+            },
+            {
+              "kind": "equal",
+              "text": "上线，并开放了 "
+            },
+            {
+              "kind": "delete",
+              "text": "3"
+            },
+            {
+              "kind": "insert",
+              "text": "5"
+            },
+            {
+              "kind": "equal",
+              "text": " 个灰度功能的申请入口。"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "组织侧完成了华东与华南两个大区的拆分，区域负责人已到岗。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "delete",
+          "old": {
+            "kind": "paragraph",
+            "text": "渠道侧与三家头部代理商完成签约，预计 Q4 开始贡献收入。",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": null,
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "三、下季度计划",
+            "style": "Heading 1",
+            "level": 1,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "三、下季度计划",
+            "style": "Heading 2",
+            "level": 2,
+            "indent": 0,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "三、下季度计划"
+            }
+          ],
+          "style_change": "Heading 1 → Heading 2",
+          "table": null
+        },
+        {
+          "kind": "equal",
+          "old": {
+            "kind": "paragraph",
+            "text": "完成新一代计费系统的设计评审",
+            "style": "List Bullet",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "完成新一代计费系统的设计评审",
+            "style": "List Bullet",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "paragraph",
+            "text": "上线客户健康分模型",
+            "style": "List Bullet",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {}
+          },
+          "new": {
+            "kind": "paragraph",
+            "text": "上线客户健康分模型 v2",
+            "style": "List Bullet",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [
+            {
+              "kind": "equal",
+              "text": "上线客户健康分模型"
+            },
+            {
+              "kind": "insert",
+              "text": " v2"
+            }
+          ],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "insert",
+          "old": null,
+          "new": {
+            "kind": "paragraph",
+            "text": "启动海外站点合规评估",
+            "style": "List Bullet",
+            "level": 0,
+            "indent": 1,
+            "rows": [],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": null
+        },
+        {
+          "kind": "replace",
+          "old": {
+            "kind": "table",
+            "text": "",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [
+              [
+                "指标",
+                "本季度",
+                "目标"
+              ],
+              [
+                "营收（万元）",
+                "4,820",
+                "5,200"
+              ],
+              [
+                "毛利率",
+                "61.2%",
+                "62.0%"
+              ],
+              [
+                "新签客户",
+                "126",
+                "150"
+              ],
+              [
+                "续约率",
+                "88%",
+                "90%"
+              ],
+              [
+                "客户满意度",
+                "4.6",
+                "4.8"
+              ]
+            ],
+            "meta": {}
+          },
+          "new": {
+            "kind": "table",
+            "text": "",
+            "style": "",
+            "level": 0,
+            "indent": 0,
+            "rows": [
+              [
+                "指标",
+                "本季度",
+                "目标"
+              ],
+              [
+                "营收（万元）",
+                "5,040",
+                "5,200"
+              ],
+              [
+                "毛利率",
+                "63.4%",
+                "62.0%"
+              ],
+              [
+                "新签客户",
+                "126",
+                "150"
+              ],
+              [
+                "续约率",
+                "91%",
+                "90%"
+              ],
+              [
+                "回款天数",
+                "42",
+                "40"
+              ]
+            ],
+            "meta": {}
+          },
+          "inline": [],
+          "style_change": null,
+          "table": {
+            "kind": "replace",
+            "rows": [
+              {
+                "kind": "equal",
+                "old": [
+                  "指标",
+                  "本季度",
+                  "目标"
+                ],
+                "new": [
+                  "指标",
+                  "本季度",
+                  "目标"
+                ],
+                "cells": [],
+                "old_no": null,
+                "new_no": null
+              },
+              {
+                "kind": "replace",
+                "old": [
+                  "营收（万元）",
+                  "4,820",
+                  "5,200"
+                ],
+                "new": [
+                  "营收（万元）",
+                  "5,040",
+                  "5,200"
+                ],
+                "cells": [
+                  {
+                    "kind": "equal",
+                    "old": "营收（万元）",
+                    "new": "营收（万元）",
+                    "inline": []
+                  },
+                  {
+                    "kind": "replace",
+                    "old": "4,820",
+                    "new": "5,040",
+                    "inline": [
+                      {
+                        "kind": "delete",
+                        "text": "4,820"
+                      },
+                      {
+                        "kind": "insert",
+                        "text": "5,040"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "equal",
+                    "old": "5,200",
+                    "new": "5,200",
+                    "inline": []
+                  }
+                ],
+                "old_no": null,
+                "new_no": null
+              },
+              {
+                "kind": "replace",
+                "old": [
+                  "毛利率",
+                  "61.2%",
+                  "62.0%"
+                ],
+                "new": [
+                  "毛利率",
+                  "63.4%",
+                  "62.0%"
+                ],
+                "cells": [
+                  {
+                    "kind": "equal",
+                    "old": "毛利率",
+                    "new": "毛利率",
+                    "inline": []
+                  },
+                  {
+                    "kind": "replace",
+                    "old": "61.2%",
+                    "new": "63.4%",
+                    "inline": [
+                      {
+                        "kind": "delete",
+                        "text": "61.2%"
+                      },
+                      {
+                        "kind": "insert",
+                        "text": "63.4%"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "equal",
+                    "old": "62.0%",
+                    "new": "62.0%",
+                    "inline": []
+                  }
+                ],
+                "old_no": null,
+                "new_no": null
+              },
+              {
+                "kind": "equal",
+                "old": [
+                  "新签客户",
+                  "126",
+                  "150"
+                ],
+                "new": [
+                  "新签客户",
+                  "126",
+                  "150"
+                ],
+                "cells": [],
+                "old_no": null,
+                "new_no": null
+              },
+              {
+                "kind": "replace",
+                "old": [
+                  "续约率",
+                  "88%",
+                  "90%"
+                ],
+                "new": [
+                  "续约率",
+                  "91%",
+                  "90%"
+                ],
+                "cells": [
+                  {
+                    "kind": "equal",
+                    "old": "续约率",
+                    "new": "续约率",
+                    "inline": []
+                  },
+                  {
+                    "kind": "replace",
+                    "old": "88%",
+                    "new": "91%",
+                    "inline": [
+                      {
+                        "kind": "delete",
+                        "text": "88%"
+                      },
+                      {
+                        "kind": "insert",
+                        "text": "91%"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "equal",
+                    "old": "90%",
+                    "new": "90%",
+                    "inline": []
+                  }
+                ],
+                "old_no": null,
+                "new_no": null
+              },
+              {
+                "kind": "insert",
+                "old": null,
+                "new": [
+                  "回款天数",
+                  "42",
+                  "40"
+                ],
+                "cells": [],
+                "old_no": null,
+                "new_no": null
+              },
+              {
+                "kind": "delete",
+                "old": [
+                  "客户满意度",
+                  "4.6",
+                  "4.8"
+                ],
+                "new": null,
+                "cells": [],
+                "old_no": null,
+                "new_no": null
+              }
+            ],
+            "old_rows": [
+              [
+                "指标",
+                "本季度",
+                "目标"
+              ],
+              [
+                "营收（万元）",
+                "4,820",
+                "5,200"
+              ],
+              [
+                "毛利率",
+                "61.2%",
+                "62.0%"
+              ],
+              [
+                "新签客户",
+                "126",
+                "150"
+              ],
+              [
+                "续约率",
+                "88%",
+                "90%"
+              ],
+              [
+                "客户满意度",
+                "4.6",
+                "4.8"
+              ]
+            ],
+            "new_rows": [
+              [
+                "指标",
+                "本季度",
+                "目标"
+              ],
+              [
+                "营收（万元）",
+                "5,040",
+                "5,200"
+              ],
+              [
+                "毛利率",
+                "63.4%",
+                "62.0%"
+              ],
+              [
+                "新签客户",
+                "126",
+                "150"
+              ],
+              [
+                "续约率",
+                "91%",
+                "90%"
+              ],
+              [
+                "回款天数",
+                "42",
+                "40"
+              ]
+            ],
+            "row_numbers": false
+          }
+        }
+      ],
+      "table": null
+    }
+  ],
+  "stats": {
+    "changed": 8,
+    "added": 3,
+    "removed": 2,
+    "unchanged": 6
+  }
+}

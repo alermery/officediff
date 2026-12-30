@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>officediff · 文档对比</title>
+<style>
+:root{--bg:#fff;--panel:#f6f8fa;--panel2:#fbfcfd;--border:#d8dee4;--border-soft:#eaeef2;--text:#1f2328;--muted:#656d76;--faint:#8c959f;--accent:#0969da;--accent-weak:#ddf4ff;--green:#1a7f37;--green-bg:#dafbe1;--red:#cf222e;--red-bg:#ffebe9;--amber:#9a6700;--amber-bg:#fff8c5;--radius:10px;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.logo{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#0969da,#1a7f37);color:#fff;font-size:13px;line-height:1;flex:none}
+.badge{font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.conn{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);min-width:0}
+#connText{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:210px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+.dot.ok{background:#1a7f37}
+.dot.err{background:#cf222e}
+.dot.diff{background:#9a6700}
+.dot.view{background:#0969da}
+.dot.checking{background:#afb8c1}
+main{max-width:860px;margin:0 auto;padding:14px 14px 28px}
+.lede{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.lede strong{color:var(--text);font-weight:600}
+.tabs{display:flex;gap:6px;margin:0 0 12px;padding:3px;background:var(--panel);border:1px solid var(--border);border-radius:9px}
+.tab{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:6px 8px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(31,35,40,.12)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.picks{display:grid;gap:10px}
+@media (min-width:600px){.picks{grid-template-columns:1fr 1fr}}
+.pick{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel2);transition:border-color .15s,background .15s;min-width:0}
+.pick:hover{border-color:#afb8c1}
+.pick.over{border-color:var(--accent);background:var(--accent-weak)}
+.pick.has-file{border-color:#8fd6a4;background:#f6fff9}
+.pick-main{all:unset;box-sizing:border-box;display:block;flex:1;padding:10px 12px;cursor:pointer;border-radius:var(--radius);min-width:0}
+.pick-main:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pick-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.tag{font-size:11px;font-weight:700;color:#fff;border-radius:4px;padding:0 5px;background:#8c959f}
+.tag.new{background:#1a7f37}
+.kind{font-size:11px;color:var(--muted);margin-left:auto;flex:none}
+.pick-name{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.pick-sub{display:block;font-size:11.5px;color:var(--faint);margin-top:2px}
+.ghost{all:unset;box-sizing:border-box;display:block;cursor:pointer;text-align:center;font-size:12.5px;font-weight:600;color:var(--accent);padding:6px 10px;border-top:1px dashed var(--border);border-radius:0 0 var(--radius) var(--radius)}
+.ghost:hover{background:var(--accent-weak)}
+.ghost:disabled{color:var(--faint);cursor:default;background:none}
+.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.opt{display:flex;align-items:flex-start;gap:8px;margin:12px 2px 0;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none}
+.opt input{margin:2px 0 0;width:15px;height:15px;accent-color:#0969da;flex:none}
+.alert{margin-top:10px;padding:8px 11px;border-radius:8px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}
+.alert.err{background:var(--red-bg);color:#a40e26;border:1px solid #ffc9c5}
+.alert.note{background:var(--amber-bg);color:#7d4e00;border:1px solid #f5d98a}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:10px 16px;border:0;border-radius:9px;background:linear-gradient(135deg,#0969da,#1a7f37);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.primary:hover:not(:disabled){filter:brightness(1.06)}
+.primary:disabled{background:#c3ccd6;cursor:not-allowed}
+.primary:focus-visible{outline:2px solid #0969da;outline-offset:2px}
+.spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result{margin-top:14px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff}
+.verdict{padding:9px 12px;font-size:13.5px;font-weight:600}
+.verdict.diff{background:var(--amber-bg);color:#7d4e00}
+.verdict.same{background:var(--green-bg);color:#116329}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft)}
+.stat{padding:7px 4px;text-align:center}
+.stat b{display:block;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+.stat.m b{color:#9a6700}.stat.a b{color:#1a7f37}.stat.d b{color:#cf222e}.stat.s b{color:var(--faint)}
+.actions{display:flex;gap:8px;padding:10px 12px}
+.btn{all:unset;box-sizing:border-box;flex:1;display:block;text-align:center;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:12.5px;font-weight:600;color:var(--text);background:#fff;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled:hover{border-color:var(--border);color:var(--text)}
+.btn.small{flex:none;padding:6px 12px}
+.btn.tiny{flex:none;padding:3px 8px;font-size:11.5px;border-radius:6px}
+.btn.primary-small{background:linear-gradient(135deg,#0969da,#1a7f37);color:#fff;border-color:transparent}
+.btn.primary-small:hover{filter:brightness(1.06);color:#fff}
+.btn.danger{color:var(--red);border-color:#ffc9c5}
+.btn.danger:hover{color:var(--red);border-color:var(--red)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--border-soft);background:var(--panel)}
+#preview,#tPreview{display:block;width:100%;height:420px;border:0;background:#fff}
+@media (min-width:900px){#preview,#tPreview{height:640px}}
+.track-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel2);padding:10px 12px}
+.track-head{display:flex;align-items:center;gap:6px;min-width:0}
+.track-doc{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.track-status{display:flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:12.5px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.track-status .dot{margin-top:4px}
+.track-status.ok{color:#116329}
+.track-status.diff{color:#7d4e00;font-weight:600}
+.track-status.err{color:#a40e26}
+.track-status.view{color:var(--accent)}
+.track-meta{margin-top:4px;font-size:11.5px;color:var(--faint)}
+.track-controls{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.inline-label{font-size:12px;color:var(--muted)}
+.track-controls select{padding:4px 6px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;background:#fff;color:var(--text)}
+.track-controls select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.track-controls .btn{margin-left:auto}
+.track-actions{display:flex;gap:8px;margin-top:8px}
+.track-actions .btn{flex:1}
+.history{margin-top:12px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:#fff}
+.history-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--border-soft);font-size:12px;font-weight:600;color:var(--muted)}
+.history-head span:last-child{font-weight:400;color:var(--faint);font-size:11px;text-align:right}
+.history-list{list-style:none;margin:0;padding:0}
+.history-item{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--border-soft);flex-wrap:wrap}
+.history-item:last-child{border-bottom:none}
+.history-item.head{background:#f6fff9}
+.history-main{display:flex;align-items:center;gap:6px;min-width:0;flex:1;flex-wrap:wrap}
+.vtag{font-family:var(--mono);font-size:11.5px;font-weight:700;color:#fff;background:#8c959f;border-radius:5px;padding:1px 6px}
+.vtag.head{background:#1a7f37}
+.history-when{font-size:11.5px;color:var(--muted)}
+.head-badge{font-size:10.5px;font-weight:700;color:#116329;background:var(--green-bg);border-radius:999px;padding:1px 7px}
+.history-actions{display:flex;gap:6px;flex:none}
+.history-actions .btn{flex:none}
+.settings{margin-top:14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border-soft);padding-top:10px}
+.settings summary{cursor:pointer;font-weight:600;color:var(--muted)}
+.field-label{display:block;margin:10px 0 4px}
+.urlrow{display:flex;gap:6px}
+.urlrow input{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--border);border-radius:7px;font-family:var(--mono);font-size:12px;color:var(--text);background:#fff}
+.urlrow input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.hint{margin:8px 0 0;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.foot{margin-top:18px;font-size:11.5px;color:var(--faint);line-height:1.6;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⇄</span>
+    <span>officediff</span>
+    <span class="badge" id="hostBadge" title="当前宿主">加载项</span>
+  </div>
+  <div class="conn" title="本机服务连接状态">
+    <span class="dot" id="connDot" aria-hidden="true"></span>
+    <span id="connText">检查本机服务…</span>
+  </div>
+</header>
+<main>
+  <p class="lede">像 git 一样盯着当前文档：自动记录基线、发现改动就展示差异；也可手动选两份文件对比。<strong>文件只在本机传输。</strong></p>
+
+  <noscript><div class="alert err">此页面需要启用 JavaScript 才能使用。</div></noscript>
+
+  <div class="tabs" role="tablist" aria-label="对比方式">
+    <button type="button" class="tab" id="tabTrack" role="tab" aria-selected="false" aria-controls="panelTrack" hidden>跟踪当前文档</button>
+    <button type="button" class="tab" id="tabManual" role="tab" aria-selected="true" aria-controls="panelManual">手动对比</button>
+  </div>
+
+  <section class="panel" id="panelTrack" role="tabpanel" aria-labelledby="tabTrack" hidden>
+    <div class="track-card">
+      <div class="track-head">
+        <span class="track-doc" id="trackDocName">当前文档</span>
+        <span class="kind" id="trackKind"></span>
+      </div>
+      <div class="track-status" id="trackStatus">
+        <span class="dot" id="trackDot" aria-hidden="true"></span>
+        <span id="trackStatusText">准备跟踪当前文档…</span>
+      </div>
+      <div class="track-meta" id="trackMeta">首次检查会自动记录基线版本，无需导入文件</div>
+      <div class="track-controls">
+        <label class="inline-label" for="trackInterval">自动检查</label>
+        <select id="trackInterval">
+          <option value="0">关闭</option>
+          <option value="5">每 5 秒</option>
+          <option value="10">每 10 秒</option>
+          <option value="30">每 30 秒</option>
+        </select>
+        <button type="button" class="btn small" id="trackCheckNow">立即检查</button>
+      </div>
+      <div class="track-actions">
+        <button type="button" class="btn primary-small" id="trackCommit" hidden>记录为新版本</button>
+        <button type="button" class="btn small" id="trackForget">清空记录</button>
+      </div>
+    </div>
+
+    <div class="alert err" id="trackError" role="alert" hidden></div>
+    <div class="alert note" id="trackNote" role="status" hidden></div>
+
+    <section class="result" id="tResult" hidden aria-label="差异结果">
+      <div class="verdict" id="tVerdict"></div>
+      <div class="stats" aria-label="差异统计">
+        <div class="stat m"><b id="tChanged">0</b><span>修改</span></div>
+        <div class="stat a"><b id="tAdded">0</b><span>新增</span></div>
+        <div class="stat d"><b id="tRemoved">0</b><span>删除</span></div>
+        <div class="stat s"><b id="tUnchanged">0</b><span>未变</span></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="tOpen">在新窗口打开</button>
+        <a class="btn" id="tDownload" download>下载报告</a>
+      </div>
+      <div class="preview-head"><span id="tPreviewTitle">差异预览</span><span id="tElapsed"></span></div>
+      <iframe id="tPreview" title="差异预览"></iframe>
+    </section>
+
+    <section class="history" id="trackHistoryWrap" hidden>
+      <div class="history-head"><span>版本记录</span><span id="trackHistoryNote"></span></div>
+      <ol class="history-list" id="trackHistory"></ol>
+    </section>
+  </section>
+
+  <section class="panel" id="panelManual" role="tabpanel" aria-labelledby="tabManual">
+    <section class="picks" aria-label="选择要对比的文件">
+      <div class="pick" id="pick-old" data-which="old">
+        <button type="button" class="pick-main" aria-label="选择旧版本文件">
+          <span class="pick-head"><span class="tag">旧</span><span class="pick-title">旧版本</span><span class="kind" id="kind-old"></span></span>
+          <span class="pick-name" id="name-old">点击选择，或拖文件到这里</span>
+          <span class="pick-sub" id="sub-old">.docx / .pptx / .xlsx</span>
+        </button>
+        <input type="file" id="file-old" accept=".docx,.pptx,.xlsx" hidden>
+      </div>
+      <div class="pick" id="pick-new" data-which="new">
+        <button type="button" class="pick-main" aria-label="选择新版本文件">
+          <span class="pick-head"><span class="tag new">新</span><span class="pick-title">新版本</span><span class="kind" id="kind-new"></span></span>
+          <span class="pick-name" id="name-new">点击选择，或拖文件到这里</span>
+          <span class="pick-sub" id="sub-new">.docx / .pptx / .xlsx</span>
+        </button>
+        <input type="file" id="file-new" accept=".docx,.pptx,.xlsx" hidden>
+        <button type="button" class="ghost" id="useCurrent" hidden>用当前打开的文档</button>
+      </div>
+    </section>
+
+    <label class="opt"><input type="checkbox" id="onlyChanges"><span>报告只包含差异内容（文件更小，适合大表格）</span></label>
+
+    <div class="alert err" id="error" role="alert" hidden></div>
+    <div class="alert note" id="note" role="status" hidden></div>
+
+    <button type="button" class="primary" id="compare" disabled>
+      <span class="spinner" id="spinner" hidden aria-hidden="true"></span>
+      <span id="compareText">开始对比</span>
+    </button>
+
+    <section class="result" id="mResult" hidden aria-label="对比结果">
+      <div class="verdict" id="mVerdict"></div>
+      <div class="stats" aria-label="差异统计">
+        <div class="stat m"><b id="mChanged">0</b><span>修改</span></div>
+        <div class="stat a"><b id="mAdded">0</b><span>新增</span></div>
+        <div class="stat d"><b id="mRemoved">0</b><span>删除</span></div>
+        <div class="stat s"><b id="mUnchanged">0</b><span>未变</span></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="mOpen">在新窗口打开</button>
+        <a class="btn" id="mDownload" download>下载报告</a>
+      </div>
+      <div class="preview-head"><span>报告预览</span><span id="mElapsed"></span></div>
+      <iframe id="mPreview" title="对比报告预览"></iframe>
+    </section>
+  </section>
+
+  <details class="settings">
+    <summary>服务设置与诊断</summary>
+    <label class="field-label" for="serverUrl">本机服务地址</label>
+    <div class="urlrow">
+      <input id="serverUrl" type="url" spellcheck="false" autocomplete="off" placeholder="https://localhost:8765">
+      <button type="button" class="btn small" id="checkConn">检查</button>
+    </div>
+    <p class="hint" id="infoText">用于连接 officediff 本机服务；启动命令：officediff serve --tls</p>
+  </details>
+
+  <footer class="foot">officediff 加载项 · 本机服务只监听 127.0.0.1，报告与版本历史只保存在本机</footer>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var OFFICE_JS = 'https://appsforoffice.microsoft.com/lib/1/hosted/office.js';
+  var KINDS = { docx: 'Word 文档', pptx: 'PowerPoint 演示', xlsx: 'Excel 工作簿' };
+  var HOST_LABEL = { word: 'Word', excel: 'Excel', powerpoint: 'PowerPoint' };
+  var HOST_EXT = { word: 'docx', excel: 'xlsx', powerpoint: 'pptx' };
+
+  var state = { host: '', officeReady: false, tab: 'manual', info: null };
+  var manual = { old: null, new: null, busy: false, report: null, elapsed: null, reportUrl: '' };
+  var track = {
+    key: '', docId: '', name: '', kind: '', head: 0, versions: [],
+    current: null, lastDigest: null, checking: false, committing: false, comparing: false,
+    interval: 10, timer: null, lastCheck: null,
+    report: null, reportKind: '', reportUrl: '',
+    forgetArmed: false, forgetTimer: null
+  };
+  var connTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function params() {
+    try { return new URLSearchParams(location.search); } catch (e) { return { get: function () { return null; } }; }
+  }
+
+  function kindOf(name) {
+    var m = /\.([A-Za-z0-9]+)$/.exec(name || '');
+    if (!m) return '';
+    var ext = m[1].toLowerCase();
+    return KINDS[ext] ? ext : '';
+  }
+
+  function fmtSize(n) {
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+    if (n >= 1024) return Math.round(n / 1024) + ' KB';
+    return n + ' B';
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function formatClock(d) {
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function fmtWhen(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    var now = new Date();
+    var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+    return sameDay ? ('今天 ' + hm) : ((d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm);
+  }
+
+  function setBadge(text) { $('hostBadge').textContent = text; }
+
+  function getBase() {
+    var v = ($('serverUrl').value || '').trim().replace(/\/+$/, '');
+    if (v) return v;
+    return /^https?:$/.test(location.protocol) ? location.origin : 'http://localhost:8765';
+  }
+
+  function api(path) { return getBase() + path; }
+
+  function friendlyError(err) {
+    var msg = err && err.message ? err.message : String(err);
+    if (msg === 'Failed to fetch' || msg === 'NetworkError when attempting to fetch resource.' ||
+        msg === 'Load failed' || msg === 'Failed to fetch.') {
+      return '无法连接本机服务（' + getBase() + '），请确认已运行 officediff serve，并在“服务设置”中检查地址';
+    }
+    return msg;
+  }
+
+  function parseJson(res) {
+    return res.json().catch(function () { return null; }).then(function (data) {
+      if (!res.ok || !data || !data.ok) {
+        var msg = (data && data.error) ? data.error : ('请求失败（HTTP ' + res.status + '）');
+        throw new Error(msg);
+      }
+      return data;
+    });
+  }
+
+  function summaryParts(st) {
+    var parts = [];
+    if (st.changed) parts.push('修改 ' + st.changed);
+    if (st.added) parts.push('新增 ' + st.added);
+    if (st.removed) parts.push('删除 ' + st.removed);
+    return parts.length ? parts.join(' · ') : '无差异';
+  }
+
+  // ---------------------------------------------------------------- manual
+  function showError(msg) { var el = $('error'); el.textContent = msg; el.hidden = false; }
+  function clearError() { $('error').hidden = true; $('error').textContent = ''; }
+  function showNote(msg) { var el = $('note'); el.textContent = msg; el.hidden = false; }
+  function hideNote() { $('note').hidden = true; $('note').textContent = ''; }
+
+  function saveBase(value) {
+    try { localStorage.setItem('officediff.base', value); } catch (e) { /* ignore */ }
+  }
+
+  function loadBase() {
+    var input = $('serverUrl');
+    var def = /^https?:$/.test(location.protocol) ? location.origin : 'http://localhost:8765';
+    input.value = def;
+    if (!/^https?:$/.test(location.protocol)) {
+      var saved = '';
+      try { saved = localStorage.getItem('officediff.base') || ''; } catch (e) { saved = ''; }
+      if (saved) input.value = saved;
+    }
+  }
+
+  function checkConn() {
+    var dot = $('connDot');
+    var text = $('connText');
+    var info = $('infoText');
+    text.textContent = '检查本机服务…';
+    dot.className = 'dot';
+    if (connTimer) clearTimeout(connTimer);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    connTimer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 5000);
+    fetch(api('/api/info'), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error('响应异常');
+        state.info = data;
+        dot.className = 'dot ok';
+        text.textContent = '本机服务已连接 · v' + data.version;
+        var extra = data.tracking
+          ? ' · 自动跟踪已启用' + (data.history ? '（保留 ' + data.history.keep_versions + ' 版 / ' + Math.round(data.history.max_bytes / 1048576) + ' MB）' : '')
+          : ' · 自动跟踪未启用';
+        info.textContent = 'v' + data.version + ' · ' + (data.tls ? 'HTTPS' : 'HTTP') +
+          ' · 单文件上限 ' + Math.round(data.max_bytes / 1048576) + ' MB · 保留最近 ' + data.keep + ' 份报告' + extra;
+      })
+      .catch(function () {
+        dot.className = 'dot err';
+        text.textContent = '未连接本机服务';
+        info.textContent = '未检测到 ' + getBase() + ' 上的 officediff 服务。请先运行：officediff serve --tls（或在“服务设置”里改成实际地址）。';
+      });
+  }
+
+  function updateManualState() {
+    var ready = !!(manual.old && manual.new);
+    var mismatch = ready && kindOf(manual.old.name) !== kindOf(manual.new.name);
+    $('compare').disabled = !ready || mismatch || manual.busy;
+  }
+
+  function setManualBusy(busy) {
+    manual.busy = busy;
+    $('spinner').hidden = !busy;
+    $('compareText').textContent = busy ? '正在对比…' : '开始对比';
+    updateManualState();
+  }
+
+  function setManualFile(which, name, blob) {
+    var ext = kindOf(name);
+    if (!ext) {
+      showError('仅支持 .docx / .pptx / .xlsx 文件：' + name);
+      return;
+    }
+    manual[which] = { name: name, blob: blob };
+    var card = $('pick-' + which);
+    card.classList.add('has-file');
+    $('kind-' + which).textContent = KINDS[ext];
+    $('name-' + which).textContent = name;
+    $('sub-' + which).textContent = fmtSize(blob.size || 0) + ' · 点击可重新选择';
+    clearError();
+    hideNote();
+    updateManualState();
+    if (manual.old && manual.new && kindOf(manual.old.name) !== kindOf(manual.new.name)) {
+      showError('两个文件类型不同：' + manual.old.name + '（' + KINDS[kindOf(manual.old.name)] + '）与 ' +
+        manual.new.name + '（' + KINDS[kindOf(manual.new.name)] + '）无法对比。');
+    }
+  }
+
+  function reportUrls(data, only) {
+    return {
+      view: api(data.report_url) + (only ? '?only=1' : ''),
+      download: api(data.download_url) + (only ? '&only=1' : '')
+    };
+  }
+
+  function fillResult(prefix, data, only) {
+    var st = data.stats;
+    $(prefix + 'Changed').textContent = st.changed;
+    $(prefix + 'Added').textContent = st.added;
+    $(prefix + 'Removed').textContent = st.removed;
+    $(prefix + 'Unchanged').textContent = st.unchanged;
+    var verdict = $(prefix + 'Verdict');
+    if (st.diff_count === 0) {
+      verdict.textContent = '两份文件内容一致，没有差异';
+      verdict.className = 'verdict same';
+    } else {
+      verdict.textContent = '发现 ' + st.diff_count + ' 处差异（' + summaryParts(st) + '）';
+      verdict.className = 'verdict diff';
+    }
+    var urls = reportUrls(data, only);
+    var dl = $(prefix + 'Download');
+    dl.href = urls.download;
+    var oldBase = (data.old_name || data.old_label || 'old').replace(/[\\/:*?"<>|]+/g, '_');
+    var newBase = (data.new_name || data.new_label || 'new').replace(/[\\/:*?"<>|]+/g, '_');
+    dl.setAttribute('download', 'officediff-' + oldBase + '-vs-' + newBase + '.html');
+    var preview = $(prefix + 'Preview');
+    if (preview.getAttribute('src') !== urls.view) preview.src = urls.view;
+    return urls.view;
+  }
+
+  function applyManualReportUrls(data) {
+    var only = $('onlyChanges').checked;
+    var urls = reportUrls(data, only);
+    manual.reportUrl = urls.view;
+    var dl = $('mDownload');
+    dl.href = urls.download;
+    var oldBase = (data.old_name || 'old').replace(/[\\/:*?"<>|]+/g, '_');
+    var newBase = (data.new_name || 'new').replace(/[\\/:*?"<>|]+/g, '_');
+    dl.setAttribute('download', 'officediff-' + oldBase + '-vs-' + newBase + '.html');
+    var preview = $('mPreview');
+    if (preview.getAttribute('src') !== urls.view) preview.src = urls.view;
+  }
+
+  function showManualResult(data) {
+    var urls = fillResult('m', data, $('onlyChanges').checked);
+    manual.reportUrl = urls;
+    $('mElapsed').textContent = manual.elapsed != null ? ('用时 ' + manual.elapsed + ' ms') : '';
+    $('mResult').hidden = false;
+    if ($('mResult').scrollIntoView) {
+      try { $('mResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function openReport(url) {
+    if (window.Office && Office.context && Office.context.ui &&
+        typeof Office.context.ui.openBrowserWindow === 'function') {
+      try { Office.context.ui.openBrowserWindow(url); return; } catch (e) { /* fall through */ }
+    }
+    var win = window.open(url, '_blank');
+    if (!win) {
+      if (state.tab === 'track') showTrackNote('浏览器拦截了新窗口，可直接使用下方预览或“下载报告”。');
+      else showNote('浏览器拦截了新窗口，可直接使用下方预览或“下载报告”。');
+    }
+  }
+
+  function runManualCompare() {
+    if (!manual.old || !manual.new) return;
+    clearError();
+    hideNote();
+    if (kindOf(manual.old.name) !== kindOf(manual.new.name)) {
+      showError('两个文件类型不同，无法对比。');
+      return;
+    }
+    var fd = new FormData();
+    fd.append('old', manual.old.blob, manual.old.name);
+    fd.append('new', manual.new.blob, manual.new.name);
+    setManualBusy(true);
+    var started = (window.performance && performance.now) ? performance.now() : Date.now();
+    fetch(api('/api/diff'), { method: 'POST', body: fd })
+      .then(parseJson)
+      .then(function (data) {
+        var ended = (window.performance && performance.now) ? performance.now() : Date.now();
+        manual.elapsed = Math.max(0, Math.round(ended - started));
+        manual.report = data;
+        showManualResult(data);
+      })
+      .catch(function (err) { showError(friendlyError(err)); })
+      .then(function () { setManualBusy(false); });
+  }
+
+  // ------------------------------------------------------------ office I/O
+  function hostExt() {
+    if (state.host) {
+      var low = state.host.toLowerCase();
+      if (HOST_EXT[low]) return HOST_EXT[low];
+    }
+    var hint = (params().get('host') || '').toLowerCase();
+    return HOST_EXT[hint] || 'docx';
+  }
+
+  function toBytes(data) {
+    if (!data) return new Uint8Array(0);
+    if (typeof Uint8Array !== 'undefined' && data instanceof Uint8Array) return data;
+    if (typeof ArrayBuffer !== 'undefined' && data instanceof ArrayBuffer) return new Uint8Array(data);
+    if (Object.prototype.toString.call(data) === '[object Array]') return new Uint8Array(data);
+    if (typeof ArrayBuffer !== 'undefined' && data.buffer) {
+      return new Uint8Array(data.buffer, data.byteOffset || 0, data.byteLength || data.length || 0);
+    }
+    return new Uint8Array(0);
+  }
+
+  function readCurrentBytes() {
+    return new Promise(function (resolve, reject) {
+      if (!(window.Office && Office.context && Office.context.document &&
+            typeof Office.context.document.getFileAsync === 'function')) {
+        reject(new Error('当前环境不支持读取文档'));
+        return;
+      }
+      if (!Office.FileType || Office.FileType.Compressed == null) {
+        reject(new Error('当前 Office 版本不支持读取文件'));
+        return;
+      }
+      Office.context.document.getFileAsync(Office.FileType.Compressed,
+        { sliceSize: 4 * 1024 * 1024 }, function (result) {
+          if (result.status !== Office.AsyncResultStatus.Succeeded) {
+            reject(new Error((result.error && result.error.message) || '读取当前文档失败'));
+            return;
+          }
+          var docFile = result.value;
+          var total = docFile.sliceCount;
+          var slices = new Array(total);
+          var idx = 0;
+          (function next() {
+            if (idx >= total) {
+              docFile.closeAsync();
+              var len = 0, k;
+              for (k = 0; k < total; k++) len += slices[k].length;
+              var all = new Uint8Array(len);
+              var off = 0;
+              for (k = 0; k < total; k++) { all.set(slices[k], off); off += slices[k].length; }
+              resolve({ bytes: all, size: len });
+              return;
+            }
+            (function (i) {
+              docFile.getSliceAsync(i, function (r) {
+                if (r.status !== Office.AsyncResultStatus.Succeeded) {
+                  docFile.closeAsync();
+                  reject(new Error((r.error && r.error.message) || '分片读取失败'));
+                  return;
+                }
+                slices[i] = toBytes(r.value.data);
+                idx = i + 1;
+                next();
+              });
+            })(idx);
+          })();
+        });
+    });
+  }
+
+  function digestHex(bytes) {
+    try {
+      if (window.crypto && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+        return crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+          var arr = new Uint8Array(buf);
+          var out = '';
+          for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+          return out;
+        }).catch(function () { return null; });
+      }
+    } catch (e) { /* ignore */ }
+    return Promise.resolve(null);
+  }
+
+  function readManualCurrentDocument() {
+    var btn = $('useCurrent');
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '正在读取当前文档…';
+    clearError();
+    hideNote();
+    readCurrentBytes()
+      .then(function (doc) {
+        btn.disabled = false;
+        btn.textContent = label;
+        var ext = hostExt();
+        var blob = new Blob([doc.bytes], { type: 'application/octet-stream' });
+        setManualFile('new', '当前文档.' + ext, blob);
+        showNote('已读取当前打开的 ' + (HOST_LABEL[(state.host || '').toLowerCase()] || 'Office') +
+          ' 文档作为新版本（' + fmtSize(doc.size) + '）。');
+      })
+      .catch(function (err) {
+        btn.disabled = false;
+        btn.textContent = label;
+        showError('读取当前文档失败：' + friendlyError(err) + '（可手动选择文件）');
+      });
+  }
+
+  // --------------------------------------------------------------- tracking
+  function currentDocInfo() {
+    var url = '';
+    try {
+      url = (window.Office && Office.context && Office.context.document && Office.context.document.url) || '';
+    } catch (e) { url = ''; }
+    var ext = hostExt();
+    var name = '';
+    if (url) {
+      try {
+        var clean = String(url).split('#')[0].split('?')[0];
+        var seg = clean.substring(clean.lastIndexOf('/') + 1);
+        name = decodeURIComponent(seg || '');
+      } catch (e) { name = ''; }
+    }
+    if (!name || !kindOf(name)) name = '当前文档.' + ext;
+    var key;
+    if (url) {
+      key = (state.host || 'office').toLowerCase() + '|' + url;
+    } else {
+      var sid = '';
+      try { sid = sessionStorage.getItem('officediff.session') || ''; } catch (e) { sid = ''; }
+      if (!sid) {
+        sid = String(Date.now()) + '-' + Math.random().toString(36).slice(2, 10);
+        try { sessionStorage.setItem('officediff.session', sid); } catch (e) { /* ignore */ }
+      }
+      key = 'session|' + (state.host || 'office').toLowerCase() + '|' + sid;
+    }
+    return { url: url, name: name, key: key };
+  }
+
+  function setTrackStatus(kind, text) {
+    var dot = $('trackDot');
+    dot.className = 'dot' + (kind ? ' ' + kind : '');
+    $('trackStatus').className = 'track-status' + (kind ? ' ' + kind : '');
+    $('trackStatusText').textContent = text;
+  }
+
+  function setTrackMeta(text) { $('trackMeta').textContent = text; }
+  function showTrackError(msg) { var el = $('trackError'); el.textContent = msg; el.hidden = false; }
+  function hideTrackError() { $('trackError').hidden = true; $('trackError').textContent = ''; }
+  function showTrackNote(msg) { var el = $('trackNote'); el.textContent = msg; el.hidden = false; }
+  function hideTrackNote() { $('trackNote').hidden = true; $('trackNote').textContent = ''; }
+
+  function applyTrackState(data) {
+    if (data.doc_id) track.docId = data.doc_id;
+    if (data.name) track.name = data.name;
+    if (data.kind) track.kind = data.kind;
+    if (typeof data.head === 'number') track.head = data.head;
+    if (data.versions) track.versions = data.versions;
+    $('trackDocName').textContent = track.name || '当前文档';
+    $('trackKind').textContent = KINDS[track.kind] || (track.kind || '').toUpperCase();
+    $('trackCommit').textContent = '记录为新版本 v' + (track.head + 1);
+  }
+
+  function showTrackCommit(show) {
+    $('trackCommit').hidden = !show;
+  }
+
+  function hideTrackResult() {
+    $('tResult').hidden = true;
+    $('tPreview').src = 'about:blank';
+  }
+
+  function showTrackResult(data, previewTitle, scroll) {
+    var wasHidden = $('tResult').hidden;
+    var only = false;
+    var url = fillResult('t', data, only);
+    var changedUrl = track.reportUrl !== url;
+    track.report = data;
+    track.reportUrl = url;
+    $('tPreviewTitle').textContent = previewTitle || '差异预览';
+    $('tElapsed').textContent = track.elapsed != null ? ('用时 ' + track.elapsed + ' ms') : '';
+    $('tResult').hidden = false;
+    if (scroll && (wasHidden || changedUrl) && $('tResult').scrollIntoView) {
+      try { $('tResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function renderHistory() {
+    var wrap = $('trackHistoryWrap');
+    var list = $('trackHistory');
+    var versions = track.versions || [];
+    if (!versions.length) {
+      wrap.hidden = true;
+      list.innerHTML = '';
+      return;
+    }
+    wrap.hidden = false;
+    $('trackHistoryNote').textContent = '共 ' + versions.length + ' 个版本 · 旧版本超限自动清理';
+    list.innerHTML = '';
+    var busy = track.comparing || track.committing;
+    versions.slice().reverse().forEach(function (ver) {
+      var li = document.createElement('li');
+      li.className = 'history-item' + (ver.v === track.head ? ' head' : '');
+      var main = document.createElement('div');
+      main.className = 'history-main';
+      var tag = document.createElement('span');
+      tag.className = 'vtag' + (ver.v === track.head ? ' head' : '');
+      tag.textContent = 'v' + ver.v;
+      var when = document.createElement('span');
+      when.className = 'history-when';
+      when.textContent = fmtWhen(ver.created_at) + ' · ' + fmtSize(ver.size) + ' · ' + ver.hash;
+      main.appendChild(tag);
+      main.appendChild(when);
+      if (ver.v === track.head) {
+        var badge = document.createElement('span');
+        badge.className = 'head-badge';
+        badge.textContent = '当前基线';
+        main.appendChild(badge);
+      }
+      var actions = document.createElement('div');
+      actions.className = 'history-actions';
+      var btnCur = document.createElement('button');
+      btnCur.type = 'button';
+      btnCur.className = 'btn tiny';
+      btnCur.textContent = '对比当前';
+      btnCur.disabled = busy || !state.officeReady;
+      btnCur.addEventListener('click', function () { compareVersionWithCurrent(ver.v); });
+      actions.appendChild(btnCur);
+      if (ver.v > 1) {
+        var btnPrev = document.createElement('button');
+        btnPrev.type = 'button';
+        btnPrev.className = 'btn tiny';
+        btnPrev.textContent = '与上一版';
+        btnPrev.disabled = busy;
+        btnPrev.addEventListener('click', function () { compareVersions(ver.v - 1, ver.v); });
+        actions.appendChild(btnPrev);
+      }
+      li.appendChild(main);
+      li.appendChild(actions);
+      list.appendChild(li);
+    });
+  }
+
+  function schedulePoll() {
+    if (track.timer) {
+      clearTimeout(track.timer);
+      track.timer = null;
+    }
+    if (!state.officeReady || !track.interval) return;
+    track.timer = setTimeout(pollTick, track.interval * 1000);
+  }
+
+  function pollTick() {
+    track.timer = null;
+    if (!state.officeReady || !track.interval) return;
+    var hidden = false;
+    try { hidden = document.hidden; } catch (e) { hidden = false; }
+    if (!hidden) checkNow(false);
+    track.timer = setTimeout(pollTick, track.interval * 1000);
+  }
+
+  function checkNow(initial) {
+    if (!state.officeReady || !track.key) return Promise.resolve();
+    if (track.checking || track.committing || track.comparing) return Promise.resolve();
+    track.checking = true;
+    hideTrackError();
+    setTrackStatus('checking', '正在检查当前文档…');
+    return readCurrentBytes()
+      .then(function (doc) {
+        return digestHex(doc.bytes).then(function (digest) {
+          if (digest && track.lastDigest && digest === track.lastDigest && !initial) {
+            track.lastCheck = new Date();
+            var now = formatClock(track.lastCheck);
+            setTrackMeta('基线 v' + track.head + ' · 最近检查 ' + now);
+            if (track.reportKind === 'live' && track.report) {
+              setTrackStatus('diff', '检测到 ' + track.report.stats.diff_count + ' 处改动（' +
+                summaryParts(track.report.stats) + '）');
+            } else if (track.reportKind !== 'history') {
+              setTrackStatus('ok', '未发现改动（最近检查 ' + now + '）');
+            }
+            return null;
+          }
+          track.current = doc.bytes;
+          track.lastDigest = digest;
+          var fd = new FormData();
+          fd.append('doc_key', track.key);
+          fd.append('doc', new Blob([doc.bytes], { type: 'application/octet-stream' }), track.name);
+          return fetch(api('/api/track/check'), { method: 'POST', body: fd }).then(parseJson);
+        });
+      })
+      .then(function (data) {
+        if (!data) return;
+        applyTrackState(data);
+        track.lastCheck = new Date();
+        var now = formatClock(track.lastCheck);
+        if (data.created) {
+          track.report = null;
+          track.reportKind = '';
+          track.reportUrl = '';
+          hideTrackResult();
+          showTrackCommit(false);
+          hideTrackNote();
+          setTrackStatus('ok', '已自动记录基线 v' + data.head + '（' + now + '）');
+          setTrackMeta('基线 v' + data.head + ' · 自动创建，无需导入文件');
+        } else if (data.changed) {
+          track.elapsed = null;
+          track.reportKind = 'live';
+          showTrackResult(data, '相对基线 v' + data.head + ' 的改动', true);
+          showTrackCommit(true);
+          hideTrackNote();
+          setTrackStatus('diff', '检测到 ' + data.stats.diff_count + ' 处改动（' + summaryParts(data.stats) + '）');
+          setTrackMeta('基线 v' + data.head + ' · 最近检查 ' + now);
+        } else {
+          showTrackCommit(false);
+          if (track.reportKind !== 'history') {
+            track.report = null;
+            track.reportKind = '';
+            track.reportUrl = '';
+            hideTrackResult();
+          }
+          hideTrackNote();
+          setTrackStatus('ok', '未发现改动（最近检查 ' + now + '）');
+          setTrackMeta('基线 v' + data.head + ' · 最近检查 ' + now);
+        }
+        renderHistory();
+      })
+      .catch(function (err) {
+        setTrackStatus('err', '检查失败：' + friendlyError(err));
+      })
+      .then(function () { track.checking = false; });
+  }
+
+  function commitCurrent() {
+    if (track.committing || track.checking || track.comparing || !state.officeReady) return;
+    track.committing = true;
+    $('trackCommit').disabled = true;
+    hideTrackError();
+    hideTrackNote();
+    setTrackStatus('checking', '正在记录新版本…');
+    readCurrentBytes()
+      .then(function (doc) {
+        track.current = doc.bytes;
+        return digestHex(doc.bytes).then(function (digest) {
+          track.lastDigest = digest;
+          var fd = new FormData();
+          fd.append('doc_key', track.key);
+          fd.append('doc', new Blob([doc.bytes], { type: 'application/octet-stream' }), track.name);
+          return fetch(api('/api/track/commit'), { method: 'POST', body: fd }).then(parseJson);
+        });
+      })
+      .then(function (data) {
+        applyTrackState(data);
+        track.lastCheck = new Date();
+        if (data.changed) {
+          track.report = null;
+          track.reportKind = '';
+          track.reportUrl = '';
+          hideTrackResult();
+          showTrackCommit(false);
+          showTrackNote('已记录为 v' + data.version + '（相对 v' + (data.version - 1) + '：' +
+            summaryParts(data.stats) + '）');
+          setTrackStatus('ok', '已记录基线 v' + data.version + ' · 当前无未记录改动');
+          setTrackMeta('基线 v' + data.head + ' · 最近检查 ' + formatClock(track.lastCheck));
+        } else if (data.created) {
+          showTrackCommit(false);
+          showTrackNote('已记录基线 v' + data.head);
+          setTrackStatus('ok', '已记录基线 v' + data.head + ' · 当前无未记录改动');
+        } else {
+          showTrackCommit(false);
+          showTrackNote('当前内容与基线 v' + data.head + ' 相同，无需记录新版本');
+          setTrackStatus('ok', '当前内容与基线 v' + data.head + ' 相同');
+        }
+        renderHistory();
+      })
+      .catch(function (err) {
+        showTrackError(friendlyError(err));
+        setTrackStatus('err', '记录失败');
+      })
+      .then(function () {
+        track.committing = false;
+        $('trackCommit').disabled = false;
+        renderHistory();
+      });
+  }
+
+  function compareVersions(oldV, newV) {
+    if (track.comparing || track.checking || track.committing) return;
+    track.comparing = true;
+    renderHistory();
+    hideTrackError();
+    hideTrackNote();
+    setTrackStatus('checking', '正在对比 v' + oldV + ' 与 v' + newV + '…');
+    var fd = new FormData();
+    fd.append('doc_key', track.key);
+    fd.append('old', String(oldV));
+    fd.append('new', String(newV));
+    fetch(api('/api/track/compare'), { method: 'POST', body: fd })
+      .then(parseJson)
+      .then(function (data) {
+        track.elapsed = null;
+        track.reportKind = 'history';
+        showTrackResult(data, '版本对比：v' + oldV + ' ↔ v' + newV, true);
+        setTrackStatus('view', '已打开 v' + oldV + ' ↔ v' + newV + ' 对比（当前基线 v' + track.head + '）');
+      })
+      .catch(function (err) {
+        showTrackError(friendlyError(err));
+        setTrackStatus('err', '对比失败');
+      })
+      .then(function () {
+        track.comparing = false;
+        renderHistory();
+      });
+  }
+
+  function compareVersionWithCurrent(v) {
+    if (track.comparing || track.checking || track.committing) return;
+    track.comparing = true;
+    renderHistory();
+    hideTrackError();
+    hideTrackNote();
+    setTrackStatus('checking', '正在对比 v' + v + ' 与当前文档…');
+    readCurrentBytes()
+      .then(function (doc) {
+        track.current = doc.bytes;
+        var fd = new FormData();
+        fd.append('doc_key', track.key);
+        fd.append('old', String(v));
+        fd.append('doc', new Blob([doc.bytes], { type: 'application/octet-stream' }), track.name);
+        return fetch(api('/api/track/compare'), { method: 'POST', body: fd }).then(parseJson);
+      })
+      .then(function (data) {
+        track.elapsed = null;
+        track.reportKind = 'history';
+        showTrackResult(data, '版本对比：v' + v + ' ↔ 当前文档', true);
+        setTrackStatus('view', '已打开 v' + v + ' ↔ 当前文档 对比（当前基线 v' + track.head + '）');
+      })
+      .catch(function (err) {
+        showTrackError(friendlyError(err));
+        setTrackStatus('err', '对比失败');
+      })
+      .then(function () {
+        track.comparing = false;
+        renderHistory();
+      });
+  }
+
+  function forgetTracking() {
+    var btn = $('trackForget');
+    if (!track.forgetArmed) {
+      track.forgetArmed = true;
+      btn.textContent = '再点一次确认清空';
+      btn.classList.add('danger');
+      track.forgetTimer = setTimeout(function () {
+        track.forgetArmed = false;
+        btn.textContent = '清空记录';
+        btn.classList.remove('danger');
+      }, 3000);
+      return;
+    }
+    if (track.forgetTimer) clearTimeout(track.forgetTimer);
+    track.forgetArmed = false;
+    btn.textContent = '清空记录';
+    btn.classList.remove('danger');
+    track.busyForget = true;
+    var fd = new FormData();
+    fd.append('doc_key', track.key);
+    fetch(api('/api/track/forget'), { method: 'POST', body: fd })
+      .then(parseJson)
+      .then(function () {
+        track.docId = '';
+        track.head = 0;
+        track.versions = [];
+        track.report = null;
+        track.reportKind = '';
+        track.reportUrl = '';
+        track.lastDigest = null;
+        hideTrackResult();
+        showTrackCommit(false);
+        hideTrackNote();
+        renderHistory();
+        showTrackNote('已清空跟踪记录，将重新记录基线');
+        return checkNow(true);
+      })
+      .catch(function (err) { showTrackError(friendlyError(err)); });
+  }
+
+  function initTracking() {
+    var info = currentDocInfo();
+    track.key = info.key;
+    track.name = info.name;
+    track.kind = kindOf(info.name) || hostExt();
+    track.head = 0;
+    track.versions = [];
+    track.docId = '';
+    track.report = null;
+    track.reportKind = '';
+    track.reportUrl = '';
+    track.current = null;
+    track.lastDigest = null;
+    track.lastCheck = null;
+    $('trackDocName').textContent = info.name;
+    $('trackKind').textContent = KINDS[track.kind] || track.kind.toUpperCase();
+    setTrackMeta(info.url ? '已绑定当前文档：内容变化会被自动检查' : '文档尚未保存：跟踪记录仅在本次会话保留');
+    var saved = 10;
+    try {
+      var raw = localStorage.getItem('officediff.interval');
+      if (raw !== null && ['0', '5', '10', '30'].indexOf(raw) >= 0) saved = parseInt(raw, 10);
+    } catch (e) { /* ignore */ }
+    track.interval = saved;
+    $('trackInterval').value = String(saved);
+    hideTrackError();
+    hideTrackNote();
+    hideTrackResult();
+    showTrackCommit(false);
+    renderHistory();
+    checkNow(true).then(function () { schedulePoll(); });
+  }
+
+  // ------------------------------------------------------------------ tabs
+  function selectTab(which) {
+    state.tab = which === 'track' ? 'track' : 'manual';
+    var isTrack = state.tab === 'track';
+    $('tabTrack').setAttribute('aria-selected', isTrack ? 'true' : 'false');
+    $('tabManual').setAttribute('aria-selected', isTrack ? 'false' : 'true');
+    $('panelTrack').hidden = !isTrack;
+    $('panelManual').hidden = isTrack;
+    if (isTrack && state.officeReady && !track.lastCheck && !track.checking) checkNow(true);
+  }
+
+  function officeUnavailable(msg) {
+    setBadge('Office 未就绪');
+    $('tabTrack').hidden = true;
+    selectTab('manual');
+    showNote(msg);
+  }
+
+  function loadScript(src, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (!done) { done = true; reject(new Error('timeout')); }
+      }, timeoutMs || 8000);
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { if (!done) { done = true; clearTimeout(timer); resolve(); } };
+      s.onerror = function () { if (!done) { done = true; clearTimeout(timer); reject(new Error('load failed')); } };
+      document.head.appendChild(s);
+    });
+  }
+
+  function initOffice() {
+    if (params().get('office') !== '1') {
+      setBadge('浏览器模式');
+      $('tabTrack').hidden = true;
+      selectTab('manual');
+      return;
+    }
+    var hint = (params().get('host') || '').toLowerCase();
+    setBadge(HOST_LABEL[hint] ? (HOST_LABEL[hint] + ' · 连接中') : '连接 Office…');
+    loadScript(OFFICE_JS, 9000)
+      .then(function () {
+        return new Promise(function (resolve) {
+          var settled = false;
+          function finish(info) { if (!settled) { settled = true; resolve(info || null); } }
+          setTimeout(function () { finish(null); }, 5000);
+          if (window.Office && typeof Office.onReady === 'function') {
+            Office.onReady(function (info) { finish(info); });
+          } else {
+            finish(null);
+          }
+        });
+      })
+      .then(function (info) {
+        var host = (info && info.host) ? String(info.host) : '';
+        if (!host) {
+          officeUnavailable('未连接到 Office 宿主（office.js 需要联网加载）。仍可手动选择文件完成对比。');
+          return;
+        }
+        state.host = host;
+        state.officeReady = true;
+        setBadge(HOST_LABEL[host.toLowerCase()] || host);
+        $('useCurrent').hidden = false;
+        $('tabTrack').hidden = false;
+        selectTab('track');
+        initTracking();
+      })
+      .catch(function () {
+        officeUnavailable('未加载到 office.js（需要联网），已切换为手动选择文件模式，对比功能不受影响。');
+      });
+  }
+
+  function init() {
+    loadBase();
+    initOffice();
+    checkConn();
+
+    ['old', 'new'].forEach(function (which) {
+      var input = $('file-' + which);
+      var card = $('pick-' + which);
+      card.querySelector('.pick-main').addEventListener('click', function () { input.click(); });
+      input.addEventListener('change', function () {
+        var f = input.files && input.files[0];
+        if (f) setManualFile(which, f.name, f);
+        input.value = '';
+      });
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        card.addEventListener(ev, function (e) {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+          card.classList.add('over');
+        });
+      });
+      ['dragleave', 'dragend'].forEach(function (ev) {
+        card.addEventListener(ev, function (e) {
+          e.preventDefault();
+          card.classList.remove('over');
+        });
+      });
+      card.addEventListener('drop', function (e) {
+        e.preventDefault();
+        card.classList.remove('over');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) setManualFile(which, f.name, f);
+      });
+    });
+    window.addEventListener('dragover', function (e) { e.preventDefault(); });
+    window.addEventListener('drop', function (e) { e.preventDefault(); });
+
+    $('tabTrack').addEventListener('click', function () { selectTab('track'); });
+    $('tabManual').addEventListener('click', function () { selectTab('manual'); });
+    $('compare').addEventListener('click', runManualCompare);
+    $('useCurrent').addEventListener('click', readManualCurrentDocument);
+    $('mOpen').addEventListener('click', function () {
+      if (manual.reportUrl) openReport(manual.reportUrl);
+    });
+    $('tOpen').addEventListener('click', function () {
+      if (track.reportUrl) openReport(track.reportUrl);
+    });
+    $('onlyChanges').addEventListener('change', function () {
+      if (manual.report) {
+        hideNote();
+        applyManualReportUrls(manual.report);
+      }
+    });
+    $('trackCheckNow').addEventListener('click', function () { checkNow(false); });
+    $('trackCommit').addEventListener('click', commitCurrent);
+    $('trackForget').addEventListener('click', forgetTracking);
+    $('trackInterval').addEventListener('change', function () {
+      var v = parseInt($('trackInterval').value, 10);
+      if (isNaN(v) || [0, 5, 10, 30].indexOf(v) < 0) v = 10;
+      track.interval = v;
+      try { localStorage.setItem('officediff.interval', String(v)); } catch (e) { /* ignore */ }
+      schedulePoll();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && state.officeReady && track.interval) checkNow(false);
+    });
+    $('checkConn').addEventListener('click', function () {
+      $('serverUrl').value = getBase();
+      saveBase($('serverUrl').value);
+      checkConn();
+    });
+    $('serverUrl').addEventListener('change', function () {
+      $('serverUrl').value = ($('serverUrl').value || '').trim().replace(/\/+$/, '');
+      saveBase($('serverUrl').value);
+      checkConn();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
